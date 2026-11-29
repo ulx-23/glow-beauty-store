@@ -1,0 +1,13 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # Redirect root project access in Laragon (http://localhost/glow-beauty-store/) cleanly into public/
+    RewriteRule ^$ public/ [L,R=302]
+    RewriteCond %{REQUEST_URI} !/public/
+    RewriteRule ^(.*)$ public/$1 [L,R=302]
+</IfModule>
+
+<FilesMatch "^\.env|composer\.(json|lock)|spark|phpunit\.xml">
+    Require all denied
+</FilesMatch>
